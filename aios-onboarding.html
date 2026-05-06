@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIOS Onboarding | Propagate Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #F1C204;
+  --accent-hover: #d4aa03;
+  --accent-light: rgba(241,194,4,0.1);
+  --bg-dark: #000000;
+  --bg-dark-2: #0A0A0A;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --text-dark: #0A0A0A;
+  --text-muted: #6B7280;
+  --text-muted-dark: #9CA3AF;
+  --border-light: #E5E7EB;
+  --border-dark: rgba(255,255,255,0.1);
+  --radius: 6px;
+  --radius-lg: 12px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  color: var(--text-dark);
+  line-height: 1.55;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  background: var(--bg-white);
+}
+
+::selection { background: rgba(241,194,4,0.3); color: var(--text-dark); }
+
+.container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--bg-dark);
+  color: #fff;
+  padding: 80px 0 60px;
+  text-align: center;
+}
+.header-overline {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.header h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.6px;
+  margin-bottom: 12px;
+}
+.header p {
+  color: var(--text-muted-dark);
+  font-size: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ===== PROGRESS ===== */
+.progress-section {
+  background: var(--bg-white);
+  padding: 32px 0 16px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.step-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+.step-label.active { color: var(--accent); }
+.progress-bar {
+  height: 3px;
+  background: var(--border-light);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ===== FORM ===== */
+.form-container {
+  padding: 48px 0 80px;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-overline {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.section h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+.section-desc {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+/* ===== QUESTIONS ===== */
+.question {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-light);
+}
+.question:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.question-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  display: block;
+  line-height: 1.5;
+}
+.question-help {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  color: var(--text-dark);
+  font-family: var(--font);
+  font-size: 15px;
+  transition: all 0.2s;
+  outline: none;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(241,194,4,0.15);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+/* Options grid */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+.option-item:hover {
+  background: var(--bg-light);
+  border-color: var(--accent);
+}
+.option-item.selected {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+.option-item input {
+  width: 18px; height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Conditional fields */
+.conditional {
+  display: none;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg-light);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--accent);
+}
+.conditional.show { display: block; animation: fadeIn 0.3s ease; }
+
+/* Range slider */
+.range-container { margin-top: 8px; }
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+input[type="range"] {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-light);
+  outline: none;
+  -webkit-appearance: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(241,194,4,0.4);
+}
+.range-value {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+/* ===== BUTTONS ===== */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+.btn {
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-dark);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--border-light);
+}
+.btn-secondary:hover {
+  background: var(--bg-light);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ===== REVIEW ===== */
+.review-section {
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.review-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 16px;
+}
+.review-item {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+}
+.review-item:last-child { border-bottom: none; }
+.review-item .label { color: var(--text-muted); }
+.review-item .value { color: var(--text-dark); }
+.review-item .value.multi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.review-item .value.multi span {
+  background: var(--bg-white);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  border: 1px solid var(--border-light);
+}
+
+/* ===== SUCCESS ===== */
+.success-screen {
+  text-align: center;
+  padding: 80px 24px;
+}
+.success-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 32px;
+  color: var(--accent);
+  animation: scaleIn 0.5s ease;
+}
+@keyframes scaleIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+.success-screen h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+.success-screen p {
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto 32px;
+}
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== SAVE INDICATOR ===== */
+.save-indicator {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--text-muted-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 10;
+}
+.save-indicator.show { opacity: 1; }
+.save-indicator .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--bg-dark-2);
+  color: #fff;
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--border-dark);
+}
+.footer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-brand {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-tagline {
+  font-size: 13px;
+  color: var(--text-muted-dark);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .review-item { grid-template-columns: 1fr; gap: 4px; }
+  .header { padding: 60px 0 40px; }
+  .header h1 { font-size: 24px; }
+  .section h2 { font-size: 20px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-overline">AI Operating Systems</div>
+    <h1>AIOS Onboarding</h1>
+    <p>Help us understand your business so we can build your AI Operating System. Takes 8–12 minutes. Your progress auto-saves.</p>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="container">
+    <div class="progress-steps">
+      <span class="step-label active" data-step="0">Business</span>
+      <span class="step-label" data-step="1">Pain Points</span>
+      <span class="step-label" data-step="2">Systems</span>
+      <span class="step-label" data-step="3">Goals</span>
+      <span class="step-label" data-step="4">Review</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: 20%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<form class="form-container" id="onboardingForm">
+<div class="container">
+
+<!-- SECTION 1: BUSINESS SNAPSHOT -->
+<div class="section active" data-section="0">
+  <div class="section-overline">Section 01 / 05</div>
+  <h2>The Business Snapshot</h2>
+  <p class="section-desc">The basics. So your AI knows who it's working for.</p>
+
+  <div class="question">
+    <label class="question-label">1. What does your business do in one sentence?</label>
+    <p class="question-help">If you can't say it in one sentence, we will help you clarify it.</p>
+    <input type="text" name="business_pitch" placeholder="e.g., We help SaaS companies reduce churn through better onboarding..." data-save>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2. How do you make money?</label>
+    <div class="options-grid">
+      <label class="option-item"><input type="radio" name="business_model" value="product" data-save> Product sales</label>
+      <label class="option-item"><input type="radio" name="business_model" value="services" data-save> Services / retainers</label>
+      <label class="option-item"><input type="radio" name="business_model" value="subscription" data-save> Subscription</label>
+      <label class="option-item"><input type="radio" name="business_model" value="commission" data-save> Commission / affiliate</label>
+      <label class="option-item"><input type="radio" name="business_model" value="ads" data-save> Ad-supported</label>
+      <label class="option-item"><input type="radio" name="business_model" value="mixed" data-save> Mix of above</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3. Annual revenue range</label>
+    <div class="options-grid">
+      <label class="option-item"><input type="radio" name="revenue" value="under100k" data-save> Under £100k</label>
+      <label class="option-item"><input type="radio" name="revenue" value="100k-500k" data-save> £100k - £500k</label>
+      <label class="option-item"><input type="radio" name="revenue" value="500k-1m" data-save> £500k - £1M</label>
+      <label class="option-item"><input type="radio" name="revenue" value="1m-5m" data-save> £1M - £5M</label>
+      <label class="option-item"><input type="radio" name="revenue" value="5mplus" data-save> £5M+</label>
+      <label class="option-item"><input type="radio" name="revenue" value="private" data-save> Rather not say</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">4. Team size</label>
+    <div class="options-grid">
+      <label class="option-item"><input type="radio" name="team_size" value="solo" data-save> Solo founder</label>
+      <label class="option-item"><input type="radio" name="team_size" value="2-5" data-save> 2-5 people</label>
+      <label class="option-item"><input type="radio" name="team_size" value="6-15" data-save> 6-15 people</label>
+      <label class="option-item"><input type="radio" name="team_size" value="16-50" data-save> 16-50 people</label>
+      <label class="option-item"><input type="radio" name="team_size" value="50plus" data-save> 50+ people</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">5. Your email address</label>
+    <input type="email" name="email" placeholder="you@yourbusiness.com" data-save required>
+  </div>
+</div>
+
+<!-- SECTION 2: PAIN MAPPING -->
+<div class="section" data-section="1">
+  <div class="section-overline">Section 02 / 05</div>
+  <h2>The Operator Trap</h2>
+  <p class="section-desc">Where your time actually goes — and what it is costing you.</p>
+
+  <div class="question">
+    <label class="question-label">6. What are the first 3 things you check every morning?</label>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <input type="text" name="morning_check_1" placeholder="1. e.g., Stripe dashboard" data-save>
+      <input type="text" name="morning_check_2" placeholder="2. e.g., Slack messages" data-save>
+      <input type="text" name="morning_check_3" placeholder="3. e.g., Email" data-save>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7. Hours per day on operational / admin tasks</label>
+    <div class="range-container">
+      <div class="range-labels">
+        <span>0-2 hrs</span><span>2-4 hrs</span><span>4-6 hrs</span><span>6-8 hrs</span><span>8+ hrs</span>
+      </div>
+      <input type="range" name="operational_hours" min="1" max="5" value="3" data-save>
+      <div class="range-value">4-6 hours</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8. Which tasks do you currently HAVE to do yourself? (Check all)</label>
+    <div class="options-grid">
+      <label class="option-item"><input type="checkbox" name="tasks" value="client_comm" data-save> Client communication</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="dashboards" data-save> Checking numbers</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="approval" data-save> Approving work</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="escalations" data-save> Handling complaints</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="social" data-save> Social media</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="emails" data-save> Writing emails</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="scheduling" data-save> Calendar management</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="invoicing" data-save> Chasing invoices</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="website" data-save> Website updates</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="hiring" data-save> Hiring / onboarding</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="training" data-save> Training staff</label>
+      <label class="option-item"><input type="checkbox" name="tasks" value="other" data-save> Other (specify below)</label>
+    </div>
+    <div id="other-tasks" class="conditional">
+      <input type="text" name="tasks_other" placeholder="What other tasks?" data-save>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9. Most expensive mistake from being too busy to notice?</label>
+    <p class="question-help">Missed deadline? Bad hire? Failed campaign? Be honest — it helps us prioritize.</p>
+    <textarea name="biggest_mistake" placeholder="Describe what happened and what it cost you..." data-save></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10. If you had an extra 20 hours per week, what would you do?</label>
+    <textarea name="extra_time_use" placeholder="Strategy? Sales? Content? Or just... rest?" data-save></textarea>
+  </div>
+</div>
+
+<!-- SECTION 3: SYSTEMS INVENTORY -->
+<div class="section" data-section="2">
+  <div class="section-overline">Section 03 / 05</div>
+  <h2>Systems & Data</h2>
+  <p class="section-desc">What we connect to build your AIOS data layer.</p>
+
+  <div class="question">
+    <label class="question-label">11. What tools do you currently use? (Check all)</label>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;">Revenue / Payments</p>
+        <div class="options-grid">
+          <label class="option-item"><input type="checkbox" name="tools_revenue" value="stripe" data-save> Stripe</label>
+          <label class="option-item"><input type="checkbox" name="tools_revenue" value="paypal" data-save> PayPal</label>
+          <label class="option-item"><input type="checkbox" name="tools_revenue" value="xero" data-save> Xero</label>
+          <label class="option-item"><input type="checkbox" name="tools_revenue" value="quickbooks" data-save> QuickBooks</label>
+        </div>
+      </div>
+      <div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;">CRM / Sales</p>
+        <div class="options-grid">
+          <label class="option-item"><input type="checkbox" name="tools_crm" value="hubspot" data-save> HubSpot</label>
+          <label class="option-item"><input type="checkbox" name="tools_crm" value="pipedrive" data-save> Pipedrive</label>
+          <label class="option-item"><input type="checkbox" name="tools_crm" value="salesforce" data-save> Salesforce</label>
+          <label class="option-item"><input type="checkbox" name="tools_crm" value="airtable" data-save> Airtable</label>
+        </div>
+      </div>
+      <div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;">Communication</p>
+        <div class="options-grid">
+          <label class="option-item"><input type="checkbox" name="tools_comm" value="slack" data-save> Slack</label>
+          <label class="option-item"><input type="checkbox" name="tools_comm" value="teams" data-save> Teams</label>
+          <label class="option-item"><input type="checkbox" name="tools_comm" value="discord" data-save> Discord</label>
+          <label class="option-item"><input type="checkbox" name="tools_comm" value="whatsapp" data-save> WhatsApp</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">12. Can you grant API access to these systems?</label>
+    <div class="options-grid">
+      <label class="option-item"><input type="radio" name="api_access" value="yes" data-save> Yes, easily</label>
+      <label class="option-item"><input type="radio" name="api_access" value="some" data-save> Some of them</label>
+      <label class="option-item"><input type="radio" name="api_access" value="developer" data-save> My dev handles it</label>
+      <label class="option-item"><input type="radio" name="api_access" value="no_idea" data-save> No idea what an API is</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13. Where is your business data stored?</label>
+    <div class="options-grid">
+      <label class="option-item"><input type="radio" name="data_storage" value="cloud" data-save> Cloud tools (Google, SaaS)</label>
+      <label class="option-item"><input type="radio" name="data_storage" value="spreadsheets" data-save> Mostly spreadsheets</label>
+      <label class="option-item"><input type="radio" name="data_storage" value="heads" data-save> In our heads</label>
+      <label class="option-item"><input type="radio" name="data_storage" value="messy" data-save> Mix — it's messy</label>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: SUCCESS DEFINITION -->
+<div class="section" data-section="3">
+  <div class="section-overline">Section 04 / 05</div>
+  <h2>Success & Freedom</h2>
+  <p class="section-desc">What we are actually building toward.</p>
+
+  <div class="question">
+    <label class="question-label">14. In 12 months, what does freedom look like?</label>
+    <p class="question-help">Not revenue targets — lifestyle. Be specific and honest.</p>
+    <textarea name="freedom_vision" placeholder="e.g., I want to check my phone once a day and know everything is fine. I want to take Fridays off without guilt..." data-save></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15. What would break if you took next week off completely?</label>
+    <textarea name="week_off_break" placeholder="List the things that would fall apart..." data-save></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">16. The ONE thing you would automate first if you knew it was possible?</label>
+    <input type="text" name="first_automation" placeholder="e.g., Daily client report generation" data-save>
+  </div>
+
+  <div class="question">
+    <label class="question-label">17. Why now? What changed?</label>
+    <textarea name="why_now" placeholder="What made you look at this seriously today?" data-save></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">18. What would need to be true for you to trust an AI with operations?</label>
+    <textarea name="trust_ai" placeholder="Security? Approval gates? Human oversight? Tell us..." data-save></textarea>
+  </div>
+</div>
+
+<!-- SECTION 5: REVIEW -->
+<div class="section" data-section="4">
+  <div class="section-overline">Section 05 / 05</div>
+  <h2>Review & Submit</h2>
+  <p class="section-desc">Check your answers. Edit any section. Then submit to book your strategy call.</p>
+
+  <div id="reviewContent"></div>
+</div>
+
+<!-- NAV BUTTONS -->
+<div class="nav-buttons">
+  <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeSection(-1)" style="visibility: hidden;">← Back</button>
+  <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeSection(1)">Continue →</button>
+</div>
+
+</div>
+</form>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen hidden" id="successScreen">
+  <div class="container">
+    <div class="success-icon">✓</div>
+    <h2>Onboarding Complete</h2>
+    <p>Your answers are saved. We will review and get back within 24 hours to schedule your AIOS strategy call.</p>
+    <div class="action-buttons">
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+      <button class="btn btn-secondary" onclick="copyToClipboard()">📋 Copy Answers</button>
+      <a id="emailLink" class="btn btn-secondary" href="#">📧 Open in Email</a>
+    </div>
+  </div>
+</div>
+
+<div class="save-indicator" id="saveIndicator">
+  <span class="dot"></span> Auto-saved
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><img src="logo.webp" alt="Propagate Media" style="height: 32px; width: auto; display: block; background: #fff; border-radius: 6px; padding: 4px 8px;"></div>
+    <div class="footer-tagline">Your business should serve you. Not the other way around.</div>
+  </div>
+</footer>
+
+<script>
+// ========== STATE ==========
+let currentSection = 0;
+const totalSections = 5;
+const formData = {};
+
+// ========== INIT ==========
+function init() {
+  loadFromStorage();
+  updateProgress();
+  bindInputs();
+  bindConditionalAnswers();
+}
+
+// ========== NAVIGATION ==========
+function changeSection(direction) {
+  const sections = document.querySelectorAll('.section');
+  const newSection = currentSection + direction;
+  if (newSection < 0 || newSection >= totalSections) return;
+  if (direction > 0 && !validateSection(currentSection)) return;
+
+  sections[currentSection].classList.remove('active');
+  currentSection = newSection;
+  sections[currentSection].classList.add('active');
+
+  updateProgress();
+  updateButtons();
+  if (currentSection === 4) buildReview();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const pct = ((currentSection + 1) / totalSections) * 100;
+  document.querySelector('.progress-fill').style.width = pct + '%';
+  document.querySelectorAll('.step-label').forEach((el, i) => {
+    el.classList.toggle('active', i === currentSection);
+  });
+}
+
+function updateButtons() {
+  const prev = document.getElementById('prevBtn');
+  const next = document.getElementById('nextBtn');
+  prev.style.visibility = currentSection === 0 ? 'hidden' : 'visible';
+  if (currentSection === totalSections - 1) {
+    next.textContent = 'Submit →';
+    next.onclick = submitForm;
+  } else {
+    next.textContent = 'Continue →';
+    next.onclick = () => changeSection(1);
+  }
+}
+
+// ========== VALIDATION ==========
+function validateSection(sectionIndex) {
+  const section = document.querySelector(`.section[data-section="${sectionIndex}"]`);
+  const required = section.querySelectorAll('[required]');
+  let valid = true;
+  required.forEach(field => {
+    if (!field.value.trim()) {
+      field.style.borderColor = '#ea384c';
+      valid = false;
+    } else {
+      field.style.borderColor = '';
+    }
+  });
+  return valid;
+}
+
+// ========== INPUTS ==========
+function bindInputs() {
+  document.querySelectorAll('[data-save]').forEach(input => {
+    const key = input.name;
+    if (formData[key] !== undefined) {
+      if (input.type === 'checkbox') {
+        if (Array.isArray(formData[key])) input.checked = formData[key].includes(input.value);
+      } else if (input.type === 'radio') {
+        input.checked = formData[key] === input.value;
+      } else {
+        input.value = formData[key];
+      }
+    }
+    input.addEventListener('input', () => { saveField(input); showSaveIndicator(); });
+    input.addEventListener('change', () => { saveField(input); showSaveIndicator(); });
+  });
+}
+
+function saveField(input) {
+  const key = input.name;
+  if (input.type === 'checkbox') {
+    if (!formData[key]) formData[key] = [];
+    if (input.checked) {
+      if (!formData[key].includes(input.value)) formData[key].push(input.value);
+    } else {
+      formData[key] = formData[key].filter(v => v !== input.value);
+    }
+  } else if (input.type === 'radio') {
+    if (input.checked) formData[key] = input.value;
+  } else {
+    formData[key] = input.value;
+  }
+  saveToStorage();
+}
+
+function showSaveIndicator() {
+  const el = document.getElementById('saveIndicator');
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+// ========== CONDITIONALS ==========
+function bindConditionalAnswers() {
+  document.querySelectorAll('input[name="tasks"][value="other"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      document.getElementById('other-tasks').classList.toggle('show', cb.checked);
+    });
+  });
+  const range = document.querySelector('input[type="range"][name="operational_hours"]');
+  const rangeLabels = ['0-2 hrs', '2-4 hrs', '4-6 hrs', '6-8 hrs', '8+ hours (all day)'];
+  if (range) {
+    const updateLabel = () => { range.nextElementSibling.textContent = rangeLabels[range.value - 1]; };
+    range.addEventListener('input', updateLabel);
+    updateLabel();
+  }
+}
+
+// ========== STORAGE ==========
+function saveToStorage() { localStorage.setItem('aios_onboarding', JSON.stringify(formData)); }
+function loadFromStorage() {
+  const saved = localStorage.getItem('aios_onboarding');
+  if (saved) Object.assign(formData, JSON.parse(saved));
+}
+
+// ========== REVIEW ==========
+function buildReview() {
+  const container = document.getElementById('reviewContent');
+  const sections = [
+    { title: 'Business Snapshot', keys: ['business_pitch','business_model','revenue','team_size','email'] },
+    { title: 'The Operator Trap', keys: ['morning_check_1','morning_check_2','morning_check_3','operational_hours','tasks','biggest_mistake','extra_time_use'] },
+    { title: 'Systems & Data', keys: ['tools_revenue','tools_crm','tools_comm','api_access','data_storage'] },
+    { title: 'Goals & Freedom', keys: ['freedom_vision','week_off_break','first_automation','why_now','trust_ai'] }
+  ];
+  const displayNames = {
+    business_pitch:'Business Description', business_model:'Business Model', revenue:'Revenue Range',
+    team_size:'Team Size', email:'Email', morning_check_1:'Morning Check #1',
+    morning_check_2:'Morning Check #2', morning_check_3:'Morning Check #3',
+    operational_hours:'Operational Hours/Day', tasks:'Tasks Only You Can Do',
+    biggest_mistake:'Biggest Mistake', extra_time_use:'Extra Time Use',
+    tools_revenue:'Revenue Tools', tools_crm:'CRM Tools', tools_comm:'Communication Tools',
+    api_access:'API Access', data_storage:'Data Storage', freedom_vision:'Freedom Vision',
+    week_off_break:'What Breaks If Away', first_automation:'First Automation Priority',
+    why_now:'Why Now', trust_ai:'Trust Requirements'
+  };
+  const formatValue = (key, val) => {
+    if (!val || (Array.isArray(val) && val.length === 0)) return '(not answered)';
+    if (Array.isArray(val)) return '<div class="multi">' + val.map(v => '<span>' + v + '</span>').join('') + '</div>';
+    if (key === 'revenue') {
+      const map = { under100k:'Under £100k', '100k-500k':'£100k-£500k', '500k-1m':'£500k-£1M', '1m-5m':'£1M-£5M', '5mplus':'£5M+', private:'Rather not say' };
+      return map[val] || val;
+    }
+    if (key === 'team_size') {
+      const map = { solo:'Solo founder', '2-5':'2-5 people', '6-15':'6-15 people', '16-50':'16-50 people', '50plus':'50+ people' };
+      return map[val] || val;
+    }
+    if (key === 'operational_hours') return ['0-2 hrs','2-4 hrs','4-6 hrs','6-8 hrs','8+ hours'][parseInt(val)-1] || val;
+    return val.replace(/\n/g, '<br>');
+  };
+  let html = '';
+  sections.forEach(sec => {
+    html += '<div class="review-section">';
+    html += '<h3>' + sec.title + '</h3>';
+    sec.keys.forEach(key => {
+      if (formData[key] !== undefined && formData[key] !== '' && (!Array.isArray(formData[key]) || formData[key].length > 0)) {
+        html += '<div class="review-item">';
+        html += '<div class="label">' + (displayNames[key] || key) + '</div>';
+        html += '<div class="value">' + formatValue(key, formData[key]) + '</div>';
+        html += '</div>';
+      }
+    });
+    html += '</div>';
+  });
+  container.innerHTML = html;
+}
+
+// ========== SUBMIT ==========
+function submitForm() {
+  const lines = [];
+  lines.push('=== AIOS ONBOARDING QUESTIONNAIRE ===');
+  lines.push('Submitted: ' + new Date().toLocaleString());
+  lines.push('');
+  const displayNames = {
+    business_pitch:'Business Description', business_model:'Business Model', revenue:'Revenue Range',
+    team_size:'Team Size', email:'Email', morning_check_1:'Morning Check #1',
+    morning_check_2:'Morning Check #2', morning_check_3:'Morning Check #3',
+    operational_hours:'Operational Hours/Day', tasks:'Tasks Only You Can Do',
+    biggest_mistake:'Biggest Mistake', extra_time_use:'Extra Time Use',
+    tools_revenue:'Revenue Tools', tools_crm:'CRM Tools', tools_comm:'Communication Tools',
+    api_access:'API Access', data_storage:'Data Storage', freedom_vision:'Freedom Vision',
+    week_off_break:'What Breaks If Away', first_automation:'First Automation Priority',
+    why_now:'Why Now', trust_ai:'Trust Requirements'
+  };
+  Object.keys(formData).forEach(key => {
+    const val = formData[key];
+    if (val !== undefined && val !== '' && (!Array.isArray(val) || val.length > 0)) {
+      lines.push((displayNames[key] || key).toUpperCase() + ':');
+      if (Array.isArray(val)) val.forEach(v => lines.push('  - ' + v));
+      else lines.push('  ' + val);
+      lines.push('');
+    }
+  });
+  const body = lines.join('\n');
+  const subject = 'AIOS Onboarding - ' + (formData.business_pitch ? formData.business_pitch.substring(0, 50) : 'New Client');
+  const mailto = 'mailto:mike@weddingplanner.expert?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  document.getElementById('emailLink').href = mailto;
+  document.getElementById('onboardingForm').classList.add('hidden');
+  document.getElementById('successScreen').classList.remove('hidden');
+  document.querySelector('.progress-section').style.display = 'none';
+  window._submissionText = body;
+}
+
+function copyToClipboard() {
+  if (window._submissionText) {
+    navigator.clipboard.writeText(window._submissionText).then(() => alert('Copied to clipboard!'));
+  }
+}
+
+// ========== START ==========
+init();
+</script>
+
+</body>
+</html>
